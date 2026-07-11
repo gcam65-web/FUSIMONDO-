@@ -16,7 +16,44 @@
 		A100000700000001 /* CityPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000700000001 /* CityPickerView.swift */; };
 		A100000800000001 /* TimeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000800000001 /* TimeDetailView.swift */; };
 		A100000900000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A200000900000001 /* Assets.xcassets */; };
+		B100000100000001 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000100000001 /* AppConstants.swift */; };
+		B100000200000001 /* CityStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000200000001 /* CityStorage.swift */; };
+		B100000300000001 /* TimeFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000300000001 /* TimeFormatting.swift */; };
+		B100000100000002 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000100000001 /* AppConstants.swift */; };
+		B100000200000002 /* CityStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000200000001 /* CityStorage.swift */; };
+		B100000300000002 /* TimeFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000300000001 /* TimeFormatting.swift */; };
+		B100000400000002 /* WorldCity.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000300000001 /* WorldCity.swift */; };
+		B100000500000001 /* FUSIMONDOWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000500000001 /* FUSIMONDOWidget.swift */; };
+		B100000600000001 /* FUSIMONDOWidgetEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000600000001 /* FUSIMONDOWidgetEntry.swift */; };
+		B100000700000001 /* FUSIMONDOWidgetProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000700000001 /* FUSIMONDOWidgetProvider.swift */; };
+		B100000800000001 /* FUSIMONDOWidgetEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000800000001 /* FUSIMONDOWidgetEntryView.swift */; };
+		B100000900000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B200000900000001 /* Assets.xcassets */; };
+		B100001000000001 /* FUSIMONDOWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B300000100000001 /* FUSIMONDOWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B600000600000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A700000100000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B600000100000001;
+			remoteInfo = FUSIMONDOWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B600000400000001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B100001000000001 /* FUSIMONDOWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		A200000100000001 /* FUSIMONDOApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FUSIMONDOApp.swift; sourceTree = "<group>"; };
@@ -29,11 +66,30 @@
 		A200000800000001 /* TimeDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeDetailView.swift; sourceTree = "<group>"; };
 		A200000900000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A200001000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A200001100000001 /* FUSIMONDO.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FUSIMONDO.entitlements; sourceTree = "<group>"; };
 		A300000100000001 /* FUSIMONDO.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FUSIMONDO.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B200000100000001 /* AppConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConstants.swift; sourceTree = "<group>"; };
+		B200000200000001 /* CityStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityStorage.swift; sourceTree = "<group>"; };
+		B200000300000001 /* TimeFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeFormatting.swift; sourceTree = "<group>"; };
+		B200000500000001 /* FUSIMONDOWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FUSIMONDOWidget.swift; sourceTree = "<group>"; };
+		B200000600000001 /* FUSIMONDOWidgetEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FUSIMONDOWidgetEntry.swift; sourceTree = "<group>"; };
+		B200000700000001 /* FUSIMONDOWidgetProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FUSIMONDOWidgetProvider.swift; sourceTree = "<group>"; };
+		B200000800000001 /* FUSIMONDOWidgetEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FUSIMONDOWidgetEntryView.swift; sourceTree = "<group>"; };
+		B200000900000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B200001000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B200001100000001 /* FUSIMONDOWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FUSIMONDOWidget.entitlements; sourceTree = "<group>"; };
+		B300000100000001 /* FUSIMONDOWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FUSIMONDOWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		A400000100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B400000100000001 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -47,6 +103,7 @@
 			isa = PBXGroup;
 			children = (
 				A500000200000001 /* FUSIMONDO */,
+				B500000700000001 /* FUSIMONDOWidget */,
 				A500000300000001 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -56,10 +113,12 @@
 			children = (
 				A200000100000001 /* FUSIMONDOApp.swift */,
 				A200000200000001 /* ContentView.swift */,
+				B500000600000001 /* Shared */,
 				A500000400000001 /* Models */,
 				A500000500000001 /* Views */,
 				A200000900000001 /* Assets.xcassets */,
 				A200001000000001 /* Info.plist */,
+				A200001100000001 /* FUSIMONDO.entitlements */,
 			);
 			path = FUSIMONDO;
 			sourceTree = "<group>";
@@ -68,6 +127,7 @@
 			isa = PBXGroup;
 			children = (
 				A300000100000001 /* FUSIMONDO.app */,
+				B300000100000001 /* FUSIMONDOWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -92,6 +152,30 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
+		B500000600000001 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				B200000100000001 /* AppConstants.swift */,
+				B200000200000001 /* CityStorage.swift */,
+				B200000300000001 /* TimeFormatting.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		B500000700000001 /* FUSIMONDOWidget */ = {
+			isa = PBXGroup;
+			children = (
+				B200000500000001 /* FUSIMONDOWidget.swift */,
+				B200000600000001 /* FUSIMONDOWidgetEntry.swift */,
+				B200000700000001 /* FUSIMONDOWidgetProvider.swift */,
+				B200000800000001 /* FUSIMONDOWidgetEntryView.swift */,
+				B200000900000001 /* Assets.xcassets */,
+				B200001000000001 /* Info.plist */,
+				B200001100000001 /* FUSIMONDOWidget.entitlements */,
+			);
+			path = FUSIMONDOWidget;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -102,15 +186,34 @@
 				A600000200000001 /* Sources */,
 				A400000100000001 /* Frameworks */,
 				A600000300000001 /* Resources */,
+				B600000400000001 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				B600000500000001 /* PBXTargetDependency */,
 			);
 			name = FUSIMONDO;
 			productName = FUSIMONDO;
 			productReference = A300000100000001 /* FUSIMONDO.app */;
 			productType = "com.apple.product-type.application";
+		};
+		B600000100000001 /* FUSIMONDOWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B800000300000001 /* Build configuration list for PBXNativeTarget "FUSIMONDOWidget" */;
+			buildPhases = (
+				B600000200000001 /* Sources */,
+				B400000100000001 /* Frameworks */,
+				B600000300000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FUSIMONDOWidget;
+			productName = FUSIMONDOWidget;
+			productReference = B300000100000001 /* FUSIMONDOWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -123,6 +226,9 @@
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
 					A600000100000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					B600000100000001 = {
 						CreatedOnToolsVersion = 15.0;
 					};
 				};
@@ -141,6 +247,7 @@
 			projectRoot = "";
 			targets = (
 				A600000100000001 /* FUSIMONDO */,
+				B600000100000001 /* FUSIMONDOWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -151,6 +258,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				A100000900000001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B600000300000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B100000900000001 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -169,10 +284,36 @@
 				A100000600000001 /* CityRowView.swift in Sources */,
 				A100000700000001 /* CityPickerView.swift in Sources */,
 				A100000800000001 /* TimeDetailView.swift in Sources */,
+				B100000100000001 /* AppConstants.swift in Sources */,
+				B100000200000001 /* CityStorage.swift in Sources */,
+				B100000300000001 /* TimeFormatting.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B600000200000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B100000500000001 /* FUSIMONDOWidget.swift in Sources */,
+				B100000600000001 /* FUSIMONDOWidgetEntry.swift in Sources */,
+				B100000700000001 /* FUSIMONDOWidgetProvider.swift in Sources */,
+				B100000800000001 /* FUSIMONDOWidgetEntryView.swift in Sources */,
+				B100000100000002 /* AppConstants.swift in Sources */,
+				B100000200000002 /* CityStorage.swift in Sources */,
+				B100000300000002 /* TimeFormatting.swift in Sources */,
+				B100000400000002 /* WorldCity.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B600000500000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B600000100000001 /* FUSIMONDOWidget */;
+			targetProxy = B600000600000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		A900000100000001 /* Debug */ = {
@@ -299,6 +440,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = FUSIMONDO/FUSIMONDO.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
@@ -327,6 +469,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = FUSIMONDO/FUSIMONDO.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
@@ -350,6 +493,58 @@
 			};
 			name = Release;
 		};
+		B900000300000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = FUSIMONDOWidget/FUSIMONDOWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FUSIMONDOWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FUSIMONDO;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fusimondo.app.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B900000400000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = FUSIMONDOWidget/FUSIMONDOWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FUSIMONDOWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FUSIMONDO;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fusimondo.app.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -363,10 +558,19 @@
 			defaultConfigurationName = Release;
 		};
 		A800000300000001 /* Build configuration list for PBXNativeTarget "FUSIMONDO" */ = {
-			isa = XCConfigurationList;
+			isa = XCBuildConfigurationList;
 			buildConfigurations = (
 				A900000300000001 /* Debug */,
 				A900000400000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B800000300000001 /* Build configuration list for PBXNativeTarget "FUSIMONDOWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B900000300000001 /* Debug */,
+				B900000400000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
