@@ -1,47 +1,37 @@
 import Foundation
 import Combine
+import WidgetKit
 
 @MainActor
 final class TimeZoneStore: ObservableObject {
     @Published private(set) var selectedCities: [WorldCity] = []
     @Published var now: Date = .now
 
-    private let storageKey = "fusimondo.selectedCities"
     private var timer: AnyCancellable?
 
     init() {
-        loadCities()
+        selectedCities = CityStorage.loadSelectedCities()
         startClock()
     }
 
     var localCity: WorldCity {
-        let identifier = TimeZone.current.identifier
-        if let match = WorldCity.catalog.first(where: { $0.timeZoneIdentifier == identifier }) {
-            return match
-        }
-        return WorldCity(
-            id: "local",
-            name: "Posizione attuale",
-            country: TimeZone.current.identifier,
-            timeZoneIdentifier: identifier,
-            flag: "📍"
-        )
+        CityStorage.localCity()
     }
 
     func addCity(_ city: WorldCity) {
         guard !selectedCities.contains(where: { $0.id == city.id }) else { return }
         selectedCities.append(city)
-        saveCities()
+        persistAndReloadWidget()
     }
 
     func removeCity(_ city: WorldCity) {
         selectedCities.removeAll { $0.id == city.id }
-        saveCities()
+        persistAndReloadWidget()
     }
 
     func moveCity(from source: IndexSet, to destination: Int) {
         selectedCities.move(fromOffsets: source, toOffset: destination)
-        saveCities()
+        persistAndReloadWidget()
     }
 
     func contains(_ city: WorldCity) -> Bool {
@@ -49,28 +39,11 @@ final class TimeZoneStore: ObservableObject {
     }
 
     func offsetDescription(for city: WorldCity, relativeTo reference: TimeZone = .current) -> String {
-        let cityOffset = city.timeZone.secondsFromGMT(for: now)
-        let referenceOffset = reference.secondsFromGMT(for: now)
-        let differenceHours = (cityOffset - referenceOffset) / 3600
-
-        if differenceHours == 0 {
-            return "Stesso orario"
-        }
-
-        let sign = differenceHours > 0 ? "+" : ""
-        let hours = abs(differenceHours)
-        return hours == 1
-            ? "\(sign)\(differenceHours) ora"
-            : "\(sign)\(differenceHours) ore"
+        TimeFormatting.offsetDescription(for: city, at: now, relativeTo: reference)
     }
 
     func formattedTime(for city: WorldCity, style: DateFormatter.Style = .medium) -> String {
-        let formatter = DateFormatter()
-        formatter.timeZone = city.timeZone
-        formatter.locale = Locale(identifier: "it_IT")
-        formatter.dateStyle = .none
-        formatter.timeStyle = style
-        return formatter.string(from: now)
+        TimeFormatting.formattedTime(for: city, at: now, style: style)
     }
 
     func formattedDate(for city: WorldCity) -> String {
@@ -82,11 +55,7 @@ final class TimeZoneStore: ObservableObject {
     }
 
     func utcOffset(for city: WorldCity) -> String {
-        let offset = city.timeZone.secondsFromGMT(for: now)
-        let hours = offset / 3600
-        let minutes = abs(offset / 60) % 60
-        let sign = hours >= 0 ? "+" : "-"
-        return String(format: "UTC%@%d:%02d", sign, abs(hours), minutes)
+        TimeFormatting.utcOffset(for: city, at: now)
     }
 
     private func startClock() {
@@ -97,26 +66,8 @@ final class TimeZoneStore: ObservableObject {
             }
     }
 
-    private func loadCities() {
-        guard let data = UserDefaults.standard.data(forKey: storageKey),
-              let ids = try? JSONDecoder().decode([String].self, from: data) else {
-            selectedCities = [
-                WorldCity.catalog.first { $0.id == "rome" }!,
-                WorldCity.catalog.first { $0.id == "newyork" }!,
-                WorldCity.catalog.first { $0.id == "tokyo" }!
-            ]
-            return
-        }
-
-        selectedCities = ids.compactMap { id in
-            WorldCity.catalog.first { $0.id == id }
-        }
-    }
-
-    private func saveCities() {
-        let ids = selectedCities.map(\.id)
-        if let data = try? JSONEncoder().encode(ids) {
-            UserDefaults.standard.set(data, forKey: storageKey)
-        }
+    private func persistAndReloadWidget() {
+        CityStorage.saveSelectedCities(selectedCities)
+        WidgetCenter.shared.reloadTimelines(ofKind: "FUSIMONDOWidget")
     }
 }
